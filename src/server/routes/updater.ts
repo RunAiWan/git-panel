@@ -77,7 +77,7 @@ const checkUpdateHandler = async (data) => {
 app.api('/api/plugin/check-update', checkUpdateHandler, 'GET');
 app.api('/api/plugin/check-update', checkUpdateHandler, 'POST');
 
-const SEVMIND_PLUGIN_REPO = 'https://github.com/RunAiWan/antigravity-plugins.git';
+const SEVMIND_PLUGIN_REPO = 'https://github.com/RunAiWan/git-panel.git';
 const SEVMIND_PLUGIN_SUBDIR = 'git-panel';
 
 function sourceDirHasBuild(sourceDir: string): boolean {
@@ -86,11 +86,14 @@ function sourceDirHasBuild(sourceDir: string): boolean {
 }
 
 function resolveSevMindPluginSourceDir(): string {
-  // Development plugin path: <repo>/git-panel/dist/sevmind-plugin -> <repo>/git-panel
+  // Development plugin path: <repo>/dist/sevmind-plugin -> <repo>
   const fromDist = resolve(__dirname, '..', '..');
   if (sourceDirHasBuild(fromDist)) return fromDist;
-  const cached = join(homedir(), '.sevmind', 'git-panel-src', SEVMIND_PLUGIN_SUBDIR);
-  if (sourceDirHasBuild(cached)) return cached;
+  const cacheRoot = join(homedir(), '.sevmind', 'git-panel-src');
+  if (sourceDirHasBuild(cacheRoot)) return cacheRoot;
+  // 旧版 monorepo 缓存目录兼容：~/.sevmind/git-panel-src/git-panel
+  const legacyCached = join(cacheRoot, SEVMIND_PLUGIN_SUBDIR);
+  if (sourceDirHasBuild(legacyCached)) return legacyCached;
   return '';
 }
 
@@ -131,29 +134,38 @@ async function applySevMindUpdate(): Promise<any> {
   const pluginOutDir = __dirname;
   let sourceDir = resolveSevMindPluginSourceDir();
   const manualFallback = () => {
-    const cdTarget = sourceDir || join(homedir(), '.sevmind', 'git-panel-src', SEVMIND_PLUGIN_SUBDIR);
+    const cdTarget = sourceDir || join(homedir(), '.sevmind', 'git-panel-src');
     return `cd "${cdTarget}" && git pull --ff-only && npm run build:sevmind`;
   };
   try {
     if (!sourceDir) {
       // Installed (non-dev) plugin: clone source next to plugin data and build from there.
       const cacheRoot = join(homedir(), '.sevmind', 'git-panel-src');
-      const cloneDir = join(cacheRoot, SEVMIND_PLUGIN_SUBDIR);
       mkdirSync(cacheRoot, { recursive: true });
-      if (existsSync(join(cacheRoot, '.git'))) {
+      if (existsSync(join(cacheRoot, '.git')) && !sourceDirHasBuild(cacheRoot)) {
+        // 旧版 monorepo 浅克隆：切换到独立仓库
+        if (existsSync(join(cacheRoot, SEVMIND_PLUGIN_SUBDIR)) && sourceDirHasBuild(join(cacheRoot, SEVMIND_PLUGIN_SUBDIR))) {
+          sourceDir = join(cacheRoot, SEVMIND_PLUGIN_SUBDIR);
+        } else {
+          try { rmSync(cacheRoot, { recursive: true, force: true }); } catch {}
+          mkdirSync(cacheRoot, { recursive: true });
+        }
+      }
+      if (!sourceDir && existsSync(join(cacheRoot, '.git'))) {
         try {
           await runCommand('git', ['-C', cacheRoot, 'pull', '--ff-only'], cacheRoot, 60000);
         } catch {
           await runCommand('git', ['-C', cacheRoot, 'fetch', '--depth', '1', 'origin', 'main'], cacheRoot, 60000);
           await runCommand('git', ['-C', cacheRoot, 'reset', '--hard', 'origin/main'], cacheRoot, 30000);
         }
-      } else {
+        sourceDir = cacheRoot;
+      } else if (!sourceDir) {
         if (existsSync(cacheRoot)) {
           try { rmSync(cacheRoot, { recursive: true, force: true }); } catch {}
         }
         await runCommand('git', ['clone', '--depth', '1', SEVMIND_PLUGIN_REPO, cacheRoot], homedir(), 90000);
+        sourceDir = cacheRoot;
       }
-      sourceDir = cloneDir;
     } else {
       // Local checkout (dev plugin): update from the remote repository without touching user changes on failure.
       const inside = await runCommand('git', ['-C', sourceDir, 'rev-parse', '--is-inside-work-tree'], sourceDir, 10000);
@@ -215,9 +227,9 @@ app.api('/api/plugin/apply-update', async () => {
   }
   const pluginDirName = manifest.name;
   const sidecarSubDir = pluginDirName.replace(/-/g, '_');
-  const repoDir = join(homedir(), '.antigravity-plugins');
-  const winCmd = 'irm https://raw.githubusercontent.com/RunAiWan/antigravity-plugins/main/install.ps1 | iex';
-  const unixCmd = 'curl -fsSL https://raw.githubusercontent.com/RunAiWan/antigravity-plugins/main/install.sh | sh';
+  const repoDir = join(homedir(), '.antigravity-plugins-git-panel');
+  const winCmd = 'git clone https://github.com/RunAiWan/git-panel.git && cd git-panel && npm install && npm run deploy:local';
+  const unixCmd = 'git clone https://github.com/RunAiWan/git-panel.git && cd git-panel && npm install && npm run deploy:local';
   const fallbackCmd = process.platform === 'win32' ? winCmd : unixCmd;
   try {
     if (existsSync(join(repoDir, '.git'))) {
@@ -232,10 +244,10 @@ app.api('/api/plugin/apply-update', async () => {
       if (existsSync(repoDir)) {
         try { rmSync(repoDir, { recursive: true, force: true }); } catch {}
       }
-      await runGitUpdate(['clone', '--depth', '1', 'https://github.com/RunAiWan/antigravity-plugins.git', repoDir], 45000);
+      await runGitUpdate(['clone', '--depth', '1', 'https://github.com/RunAiWan/git-panel.git', repoDir], 45000);
     }
     const destRoot = join(homedir(), '.gemini', 'config', 'plugins');
-    const src = join(repoDir, pluginDirName);
+    const src = repoDir;
     const dest = join(destRoot, pluginDirName);
     const mainMjsPath = join(dest, 'sidecars', sidecarSubDir, 'main.mjs');
     const oldMainBuf = existsSync(mainMjsPath) ? readFileSync(mainMjsPath) : null;

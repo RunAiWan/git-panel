@@ -50,7 +50,7 @@ export async function fetchRemoteReleaseInfo(pluginDir) {
   try {
     const cacheBust = `t=${Date.now()}`;
     const res = await fetch(
-      `https://api.github.com/repos/RunAiWan/antigravity-plugins/contents/${pluginDir}/plugin.json?ref=main&${cacheBust}`,
+      `https://api.github.com/repos/RunAiWan/git-panel/contents/plugin.json?ref=main&${cacheBust}`,
       { headers: apiHeaders, signal: AbortSignal.timeout(5000) },
     );
     if (res.ok) {
@@ -61,7 +61,7 @@ export async function fetchRemoteReleaseInfo(pluginDir) {
       if (ver) {
         return {
           remoteVersion: ver,
-          releaseUrl: 'https://github.com/RunAiWan/antigravity-plugins/releases',
+          releaseUrl: 'https://github.com/RunAiWan/git-panel/releases',
           notes: '',
         };
       }
@@ -70,7 +70,7 @@ export async function fetchRemoteReleaseInfo(pluginDir) {
   // 2. 兜底直读 raw.githubusercontent.com
   try {
     const rawRes = await fetch(
-      `https://raw.githubusercontent.com/RunAiWan/antigravity-plugins/main/${pluginDir}/plugin.json?t=${Date.now()}`,
+      `https://raw.githubusercontent.com/RunAiWan/git-panel/main/plugin.json?t=${Date.now()}`,
       { headers: rawHeaders, signal: AbortSignal.timeout(5000) },
     );
     if (rawRes.ok) {
@@ -79,7 +79,7 @@ export async function fetchRemoteReleaseInfo(pluginDir) {
       if (ver) {
         return {
           remoteVersion: ver,
-          releaseUrl: 'https://github.com/RunAiWan/antigravity-plugins/releases',
+          releaseUrl: 'https://github.com/RunAiWan/git-panel/releases',
           notes: '',
         };
       }
