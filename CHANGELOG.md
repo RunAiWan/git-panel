@@ -1,5 +1,8 @@
 # 更新日志 (Changelog)
 
+## git-panel v2.0.55 (2026-12-31)
+- 去除 MR 目标环境标签勾选时的字重变化与 `transition: all`，消除勾选时标签变宽/“放大”的视觉错觉
+
 ## git-panel v2.0.54 (2026-12-31)
 - 为 SevMind 插件清单补齐图标（assets/icon.png）与封面图（assets/cover.png），插件详情页展示品牌 Logo 与预览图
 

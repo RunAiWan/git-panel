@@ -703,7 +703,7 @@ function sendJenkinsChoice(): void {
   font-weight: 500;
   cursor: pointer;
   user-select: none;
-  transition: all 0.15s var(--gb-ease);
+  transition: background-color 0.15s var(--gb-ease), border-color 0.15s var(--gb-ease), color 0.15s var(--gb-ease);
 }
 .mr-chip:hover {
   border-color: rgba(168, 85, 247, 0.72);
@@ -712,7 +712,6 @@ function sendJenkinsChoice(): void {
   border-color: rgba(168, 85, 247, 0.78);
   background: rgba(168, 85, 247, 0.22);
   color: #c084fc;
-  font-weight: 600;
 }
 .mr-chip.is-disabled,
 .mr-opts .checkbox-label:has(input:disabled) {
