@@ -1080,7 +1080,7 @@ input[type="checkbox"] {
   position: relative;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.14s var(--gb-ease), border-color 0.14s var(--gb-ease), box-shadow 0.14s var(--gb-ease);
+  transition: background-color 0.14s var(--gb-ease), border-color 0.14s var(--gb-ease);
 }
 input[type="checkbox"]:hover:not(:disabled) {
   border-color: #3b9eff;
@@ -1092,7 +1092,6 @@ input[type="checkbox"]:checked {
   background-position: center;
   background-size: 10px 10px;
   border-color: #1a7cff;
-  box-shadow: 0 0 0 2px rgba(26, 124, 255, 0.18);
 }
 input[type="checkbox"]:disabled {
   opacity: 0.45;
