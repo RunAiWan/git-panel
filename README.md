@@ -58,7 +58,30 @@ sevmind plugin update runaiwan.git-panel --json
 - `assets/logo.svg`
 - `sidecars/git_panel/`（`main.mjs`、`index.html`、`sidecar.json` 等）
 
-### macOS / Linux
+### 一键安装脚本（推荐，无需 Node.js）
+
+**macOS / Linux：**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RunAiWan/git-panel/main/install.sh | sh
+```
+
+**Windows（PowerShell，兼容 Win10/11 默认 PowerShell 5.1+）：**
+
+```powershell
+irm https://raw.githubusercontent.com/RunAiWan/git-panel/main/install.ps1 | iex
+```
+
+脚本会自动下载最新版（优先 git，未安装 git 时使用压缩包），把 `plugin.json`、`assets/`、`sidecars/` 安装到：
+
+- macOS / Linux：`~/.gemini/config/plugins/git-panel`
+- Windows：`%USERPROFILE%\.gemini\config\plugins\git-panel`
+
+安装完成后重启 Antigravity 或重开插件面板即可生效。
+
+### 源码安装（git clone + 本地构建）
+
+macOS / Linux 与 Windows（PowerShell / CMD）通用：
 
 ```bash
 git clone https://github.com/RunAiWan/git-panel.git
@@ -66,19 +89,6 @@ cd git-panel
 npm install
 npm run deploy:local
 ```
-
-会构建并复制到 `~/.gemini/config/plugins/git-panel`。
-
-### Windows（PowerShell / CMD）
-
-```powershell
-git clone https://github.com/RunAiWan/git-panel.git
-cd git-panel
-npm install
-npm run deploy:local
-```
-
-会构建并复制到 `%USERPROFILE%\.gemini\config\plugins\git-panel`（重启 Antigravity 或重开插件面板生效）。
 
 ---
 
