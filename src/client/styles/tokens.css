@@ -24,6 +24,14 @@
   --gb-amber: #f0a020;
   --gb-red: #d03050;
   --gb-danger: #d03050;
+  /* Diff 配色：直接用字面色值混入 --gb-fg，不引用 --gb-green/--gb-red/--gb-info 等令牌，
+     避免宿主主题（Windows 浅色模式下会把绿色令牌改写成亮绿）污染差异行文字颜色导致对比度不足。 */
+  --gb-diff-add-fg: color-mix(in srgb, #18a058 78%, var(--gb-fg));
+  --gb-diff-add-bg: rgba(24, 160, 88, 0.16);
+  --gb-diff-del-fg: color-mix(in srgb, #d03050 82%, var(--gb-fg));
+  --gb-diff-del-bg: rgba(208, 48, 80, 0.16);
+  --gb-diff-hunk-fg: color-mix(in srgb, #0284c7 80%, var(--gb-fg));
+  --gb-diff-hunk-bg: rgba(56, 189, 248, 0.1);
   --gb-radius: 6px;
   --gb-radius-sm: 4px;
   --gb-ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -37,6 +45,13 @@
 /* SevMind 会在 <html> 上切换 light/dark 类；同步原生控件配色并减弱浅色模式的阴影/蒙层。 */
 html.light {
   color-scheme: light;
+  /* 浅色模式下的 Diff 配色：使用足够深的实色，确保在浅色背景上有 4.5:1 以上对比度 */
+  --gb-diff-add-fg: #0d5f33;
+  --gb-diff-add-bg: rgba(24, 160, 88, 0.12);
+  --gb-diff-del-fg: #96142f;
+  --gb-diff-del-bg: rgba(208, 48, 80, 0.1);
+  --gb-diff-hunk-fg: #075985;
+  --gb-diff-hunk-bg: rgba(56, 189, 248, 0.12);
   --gb-shadow-pop: 0 8px 24px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.08);
   --gb-shadow-modal: 0 18px 46px rgba(15, 23, 42, 0.22);
   --gb-mask: rgba(15, 23, 42, 0.36);
