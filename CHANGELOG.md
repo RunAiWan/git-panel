@@ -1,5 +1,8 @@
 # 更新日志 (Changelog)
 
+## git-panel v2.0.52 (2026-12-31)
+- 优化自定义复选框：使用内联 SVG 勾号居中绘制，修正勾选标记偏移/偏小问题
+
 ## git-panel v2.0.51 (2026-12-31)
 - 新增 Antigravity 一键安装脚本：macOS/Linux 使用 `curl | sh`，Windows 使用 `irm | iex`（支持 PowerShell 5.1+，无 Node 环境也可安装）
 

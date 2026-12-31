@@ -1086,20 +1086,13 @@ input[type="checkbox"]:hover:not(:disabled) {
   border-color: #3b9eff;
 }
 input[type="checkbox"]:checked {
-  background: #1a7cff;
+  background-color: #1a7cff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.4 L4.8 8.8 L9.6 3.4' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 10px 10px;
   border-color: #1a7cff;
   box-shadow: 0 0 0 2px rgba(26, 124, 255, 0.18);
-}
-input[type="checkbox"]:checked::after {
-  content: "";
-  position: absolute;
-  left: 3.5px;
-  top: 0.5px;
-  width: 4px;
-  height: 8px;
-  border: solid #fff;
-  border-width: 0 1.8px 1.8px 0;
-  transform: rotate(45deg);
 }
 input[type="checkbox"]:disabled {
   opacity: 0.45;
