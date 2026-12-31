@@ -4,12 +4,18 @@
   "execution": "trusted-worker",
   "id": "git-panel",
   "name": "GitFlow 工作台",
-  "version": "2.0.53",
+  "version": "2.0.54",
   "description": "在 SevMind 右侧边栏查看当前 Git 分支、工作树（Worktree）、工作区改动、最近提交、代码对比与 MR 流程。",
   "author": {
     "name": "RunAiWan"
   },
   "license": "MIT",
+  "homepage": "https://github.com/RunAiWan/git-panel",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "GitFlow 工作台：在 SevMind 侧边栏管理 Git 分支、工作树、工作区改动与最近提交"
+  },
   "engines": {
     "sevmind": ">=1.4.291"
   },

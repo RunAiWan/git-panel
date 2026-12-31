@@ -88,6 +88,12 @@ const manifest = {
   description,
   author: { name: 'RunAiWan' },
   license: 'MIT',
+  homepage: 'https://github.com/RunAiWan/git-panel',
+  icon: 'assets/icon.png',
+  cover: {
+    path: 'assets/cover.png',
+    alt: 'GitFlow 工作台：在 SevMind 侧边栏管理 Git 分支、工作树、工作区改动与最近提交',
+  },
   engines: { sevmind: '>=1.4.291' },
   pluginApi: 1,
   main: 'main.mjs',
@@ -113,6 +119,12 @@ const manifest = {
   },
 };
 writeFileSync(join(OUT_DIR, 'sevmind-plugin.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+
+// 复制图标与封面到插件目录（清单引用的资源必须随包分发）
+mkdirSync(join(OUT_DIR, 'assets'), { recursive: true });
+for (const asset of ['icon.png', 'cover.png']) {
+  copyFileSync(join(ROOT, 'assets', asset), join(OUT_DIR, 'assets', asset));
+}
 
 // 同步到仓库根目录，供 SevMind 通过 Git URL / 命令直接安装（根目录即插件根）
 for (const file of ['main.mjs', 'panel.html', 'sevmind-plugin.json']) {

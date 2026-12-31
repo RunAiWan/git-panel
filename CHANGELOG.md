@@ -1,5 +1,8 @@
 # 更新日志 (Changelog)
 
+## git-panel v2.0.54 (2026-12-31)
+- 为 SevMind 插件清单补齐图标（assets/icon.png）与封面图（assets/cover.png），插件详情页展示品牌 Logo 与预览图
+
 ## git-panel v2.0.53 (2026-12-31)
 - 去除复选框勾选时的外扩光晕与阴影过渡，消除勾选时“放大”的视觉错觉
 
